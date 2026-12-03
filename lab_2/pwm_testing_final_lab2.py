@@ -21,15 +21,15 @@ def set_pulse(pin, pulse_ms):
 def enter_backward_mode():
     # 1. Neutral
     set_pulse(ESC_PIN, 1.5)
-    time.sleep(1)
+    time.sleep(0.2)
 
     # 2. Pulse between 1 and 1.5 ms (brake/reverse side)
-    set_pulse(ESC_PIN, 1.4)
-    time.sleep(1)
+    set_pulse(ESC_PIN, 1.25)
+    time.sleep(0.2)
 
     # 3. Neutral again
     set_pulse(ESC_PIN, 1.5)
-    time.sleep(1)
+    time.sleep(0.2)
 
 def enter_forward_mode():
     set_pulse(ESC_PIN, 1.5)
@@ -55,18 +55,25 @@ try:
     set_pulse(SERVO_PIN, 1.5) # Back to center
     time.sleep(0.5)
 
-    print("Testing throttle (make sure wheels are off the ground!)...")
+    print("Testing moving FORWARD")
     set_pulse(ESC_PIN, 1.6)   # Gentle forward throttle
     time.sleep(2)
+
 
     #extra credit portion
     print("Entering backward mode")
     enter_backward_mode()
+    time.sleep(1)
+
+    print("Testing moving BACKWARD")
     set_pulse(ESC_PIN, 1.2) #moves car backward
     time.sleep(2) 
 
     print("Entering forward mode again")
     enter_forward_mode()
+    time.sleep(1)
+
+    print("Testing moving FORWARD")
     set_pulse(ESC_PIN, 1.7) #moves car forward
     time.sleep(2) 
 
